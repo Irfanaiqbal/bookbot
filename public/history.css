@@ -1,0 +1,9 @@
+.history-section {
+  border-top-color: #292c35;
+  background: #0a0b0e;
+  padding-top: 48px;
+}
+
+.history-section .monitor-card {
+  background: linear-gradient(110deg, #111a17, #101217);
+}

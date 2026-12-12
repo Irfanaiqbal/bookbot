@@ -1,0 +1,44 @@
+{
+  "ownerChatId": "5578025847",
+  "monitors": [
+    {
+      "id": "7294217b",
+      "url": "https://in.bookmyshow.com/movies/payyanur/avengers-doomsday/ET00439706",
+      "name": "Avengers: Doomsday (2026) - Movie | Reviews, Cast & Release Date in Payyanur",
+      "intervalSeconds": 300,
+      "priority": "high",
+      "active": true,
+      "alertCount": 5,
+      "lastStatus": "closed",
+      "lastCheckedAt": "2026-12-12T17:30:58.428Z",
+      "nextCheckAt": 1797096958984,
+      "lastError": ""
+    },
+    {
+      "id": "01089449",
+      "url": "https://in.bookmyshow.com/movies/taliparamba/avengers-doomsday/ET00439706",
+      "name": "Avengers: Doomsday (2026) - Movie | Reviews, Cast & Release Date in Taliparamba",
+      "intervalSeconds": 60,
+      "priority": "normal",
+      "active": true,
+      "alertCount": 5,
+      "lastStatus": "open",
+      "lastCheckedAt": "2026-12-12T17:35:30.346Z",
+      "nextCheckAt": 1797096990346,
+      "lastError": ""
+    },
+    {
+      "id": "4ce83f4d",
+      "url": "https://in.bookmyshow.com/movies/payyanur/avengers-doomsday/ET00439706",
+      "name": "Avengers: Doomsday (2026) - Movie | Reviews, Cast & Release Date in Payyanur",
+      "intervalSeconds": 900,
+      "priority": "high",
+      "active": true,
+      "alertCount": 5,
+      "lastStatus": "closed",
+      "lastCheckedAt": "2026-12-12T17:32:12.074Z",
+      "nextCheckAt": 1797097649120,
+      "lastError": ""
+    }
+  ]
+}

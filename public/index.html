@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Booking Watch · Live</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><span class="mark">B</span><div><strong>Booking Watch</strong><small>BookMyShow monitoring service</small></div></div>
+      <span class="live"><i></i> LIVE</span>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SERVICE HEARTBEAT</p>
+        <h1 id="heartbeat">------</h1>
+        <p id="updated">Connecting to monitor…</p>
+      </div>
+      <div class="pulse" aria-hidden="true"><span></span><span></span><span></span></div>
+    </section>
+
+    <section class="stats" aria-label="Monitoring summary">
+      <article><span id="total">0</span><small>Total monitors</small></article>
+      <article><span id="active">0</span><small>Active</small></article>
+      <article><span id="open">0</span><small>Booking open</small></article>
+      <article><span id="storage">—</span><small>Storage</small></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><div><p class="eyebrow">MONITORING</p><h2>Movie checks</h2></div><span id="botState" class="tag">Loading</span></div>
+      <div id="monitors" class="monitors"><p class="empty">Loading monitors…</p></div>
+    </section>
+
+    <footer>This page refreshes every 30 seconds · Manage monitors privately from Telegram</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
