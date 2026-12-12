@@ -226,7 +226,7 @@ async function api(req, res, url) {
     const monitors = telegramBot?.store?.data?.monitors || [];
     return send(res, 200, {
       ok: true, heartbeat: Math.floor(100000 + Math.random() * 900000), time: new Date().toISOString(),
-      storage: process.env.DATABASE_URL ? "postgres" : "local",
+      storage: "local",
       bot: telegramBot ? "connected" : "not configured",
       summary: { total: monitors.length, active: monitors.filter((m) => m.active).length, open: monitors.filter((m) => m.lastStatus === "open").length },
       monitors: monitors.map((m) => ({ id: m.id, name: m.name, status: m.lastStatus || "unknown", active: m.active, priority: m.priority,
