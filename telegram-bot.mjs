@@ -38,29 +38,6 @@ export class JsonStore {
   }
 }
 
-export class PostgresStore extends JsonStore {
-  constructor(url) { super(""); this.url = url; this.pool = null; }
-  async connect() {
-    if (this.pool) return;
-    const { Pool } = await import("pg");
-    this.pool = new Pool({ connectionString: this.url, ssl: this.url.includes("localhost") ? false : { rejectUnauthorized: false }, max: 2 });
-    await this.pool.query("CREATE TABLE IF NOT EXISTS bot_state (id INTEGER PRIMARY KEY CHECK (id = 1), data JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())");
-  }
-  async load() {
-    await this.connect();
-    const result = await this.pool.query("SELECT data FROM bot_state WHERE id = 1");
-    if (result.rows[0]?.data) {
-      const parsed = result.rows[0].data;
-      this.data = { ownerChatId: parsed.ownerChatId || null, monitors: Array.isArray(parsed.monitors) ? parsed.monitors : [] };
-    }
-    return this.data;
-  }
-  async save() {
-    await this.connect();
-    await this.pool.query("INSERT INTO bot_state (id, data, updated_at) VALUES (1, $1::jsonb, NOW()) ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW()", [JSON.stringify(this.data)]);
-  }
-}
-
 export class TelegramMonitorBot {
   constructor({ token, chatId, dataFile, inspect, fetchImpl = fetch, store }) {
     this.token = token; this.configuredChatId = chatId ? String(chatId) : "";
@@ -213,7 +190,7 @@ export class TelegramMonitorBot {
 export async function startTelegramBot({ inspect }) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   if (!token) { console.warn("TELEGRAM_BOT_TOKEN is not set; Telegram monitoring is disabled. See README.md."); return null; }
-  const store = process.env.DATABASE_URL ? new PostgresStore(process.env.DATABASE_URL) : new JsonStore(resolve(process.env.DATA_FILE || "./telegram-data.json"));
+  const store = new JsonStore(resolve(process.env.DATA_FILE || "./telegram-data.json"));
   const bot = new TelegramMonitorBot({ token, chatId: process.env.TELEGRAM_CHAT_ID, dataFile: resolve(process.env.DATA_FILE || "./telegram-data.json"), inspect, store });
   bot.start().catch((error) => console.error("Telegram bot stopped:", error));
   return bot;
